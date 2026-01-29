@@ -1,0 +1,120 @@
+behaviors:
+  SnakeRobot:
+    trainer_type: ppo
+    
+    max_steps: 100000000
+    time_horizon: 128
+    summary_freq: 1000
+    keep_checkpoints: 5
+    
+    hyperparameters:
+      batch_size: 128
+      buffer_size: 2048
+      learning_rate: 0.0003
+      learning_rate_schedule: linear
+      
+      beta: 0.005
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 3
+      
+    network_settings:
+      normalize: false
+      hidden_units: 128
+      num_layers: 2
+      
+    reward_signals:
+      extrinsic:
+        gamma: 0.99
+        strength: 1.0
+
+environment_parameters:
+  stage_number:
+    curriculum:
+      - name: stage1
+        completion_criteria:
+          measure: reward
+          behavior: SnakeRobot
+          min_lesson_length: 100
+          threshold: 8.0
+        value: 1.0
+        
+      - name: stage2
+        completion_criteria:
+          measure: reward
+          behavior: SnakeRobot
+          min_lesson_length: 100
+          threshold: 15.0
+        value: 2.0
+        
+      - name: stage3
+        completion_criteria:
+          measure: reward
+          behavior: SnakeRobot
+          min_lesson_length: 100
+          threshold: 20.0
+        value: 3.0
+        
+      - name: stage4
+        completion_criteria:
+          measure: reward
+          behavior: SnakeRobot
+          min_lesson_length: 100
+          threshold: 25.0
+        value: 4.0
+        
+      - name: stage5
+        completion_criteria:
+          measure: reward
+          behavior: SnakeRobot
+          min_lesson_length: 100
+          threshold: 30.0
+        value: 5.0
+        
+      - name: stage6
+        completion_criteria:
+          measure: reward
+          behavior: SnakeRobot
+          min_lesson_length: 100
+          threshold: 2.4
+        value: 6.0
+
+      - name: stage7
+        completion_criteria:
+          measure: reward
+          behavior: SnakeRobot
+          min_lesson_length: 100
+          threshold: 2.9
+        value: 7.0
+
+      - name: stage8
+        completion_criteria:
+          measure: reward
+          behavior: SnakeRobot
+          min_lesson_length: 100
+          threshold: 1.9
+        value: 8.0
+
+      - name: stage9
+        completion_criteria:
+          measure: reward
+          behavior: SnakeRobot
+          min_lesson_length: 100
+          threshold: 2.4
+        value: 9.0
+
+      - name: stage10
+        completion_criteria:
+          measure: reward
+          behavior: SnakeRobot
+          min_lesson_length: 100
+          threshold: 2.4
+        value: 10.0
+
+      - name: stage11
+        completion_criteria:
+          measure: reward
+          behavior: SnakeRobot
+          min_lesson_length: 100
+          threshold: 0.9
+        value: 11.0
